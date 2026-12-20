@@ -11,7 +11,10 @@ lazy val global = project
     packageBin in Global := file(""),
     packagedArtifacts := Map(),
     publish := (()),
-    publishLocal := (())
+    publishLocal := (()),
+    libraryDependencies ++= Seq(
+      "com.thesamet.scalapb" %% "scalapb-runtime" % scalapb.compiler.Version.scalapbVersion % "protobuf"
+    ),
   )
   .aggregate(
     protobuf
